@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gesture Chords</title>
+    <style>
+      body { margin: 0; background: #111; color: #eee; font-family: sans-serif; text-align: center; }
+      button { font-size: 18px; padding: 10px 20px; margin-top: 16px; }
+      #chord { font-size: 48px; margin: 12px; }
+      #layout { display: flex; justify-content: center; align-items: flex-start; gap: 24px; }
+      #stage { position: relative; display: inline-block; }
+      video, canvas { width: 640px; height: 480px; transform: scaleX(-1); }
+      canvas { position: absolute; left: 0; top: 0; }
+      #legend { text-align: left; min-width: 240px; }
+      .caption { font-size: 12px; color: #888; margin-bottom: 8px; }
+      .row { display: flex; align-items: center; gap: 14px; padding: 6px 10px; border-radius: 8px; margin-bottom: 4px; border: 2px solid transparent; }
+      .row.active { background: #222; border-color: #de4abe; }
+      .pattern { font-family: monospace; font-size: 20px; letter-spacing: 3px; color: #de4abe; }
+      .name { font-size: 20px; }
+    </style>
+  </head>
+  <body>
+    <button id="start">Start</button>
+    <div id="chord">-</div>
+    <div id="layout">
+      <div id="stage">
+        <video id="video" autoplay playsinline muted></video>
+        <canvas id="overlay" width="640" height="480"></canvas>
+      </div>
+      <div id="legend">
+        <div class="caption">thumb · index · middle · ring · pinky</div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
